@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Pendaftaran Event</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #ece5dd; /* background chat WA */
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+    .wa-header {
+      background-color: #075E54;
+      color: #fff;
+      padding: 1rem;
+      border-radius: 0.5rem 0.5rem 0 0;
+      text-align: center;
+    }
+    .card {
+      border: none;
+      border-radius: 1rem;
+      overflow: hidden;
+    }
+    .card-body {
+      background-color: #fff;
+    }
+    .form-control, .form-select {
+      border-radius: 2rem; /* seperti bubble */
+      padding-left: 1rem;
+    }
+    .btn-wa {
+      background-color: #25D366;
+      border: none;
+      border-radius: 2rem;
+      font-weight: bold;
+    }
+    .btn-wa:hover {
+      background-color: #20b857;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow-lg">
+        <div class="wa-header">
+          <h4>📱 Form Pendaftaran Event</h4>
+        </div>
+        <div class="card-body p-4">
+          <form class="needs-validation" novalidate>
+            
+            <!-- Nama lengkap -->
+            <div class="mb-3">
+              <label for="nama" class="form-label">Nama Lengkap</label>
+              <input type="text" class="form-control" id="nama" required>
+              <div class="invalid-feedback">Nama lengkap wajib diisi.</div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required>
+              <div class="invalid-feedback">Masukkan email valid.</div>
+            </div>
+
+            <!-- Nomor HP -->
+            <div class="mb-3">
+              <label for="hp" class="form-label">Nomor HP</label>
+              <input type="text" class="form-control" id="hp" pattern="^[0-9]{10,13}$" required>
+              <div class="form-text">Hanya angka, 10–13 digit.</div>
+              <div class="invalid-feedback">Nomor HP harus 10–13 digit angka.</div>
+            </div>
+
+            <!-- Program Studi -->
+            <div class="mb-3">
+              <label for="prodi" class="form-label">Program Studi</label>
+              <select class="form-select" id="prodi" required>
+                <option value="">-- Pilih Program Studi --</option>
+                <option>Informatika</option>
+                <option>Sistem Informasi</option>
+                <option>Teknik Jaringan</option>
+                <option>Manajemen</option>
+                <option>Digital Business Analyst</option>
+                <option>E-Marketing & E-crm</option>
+              </select>
+              <div class="invalid-feedback">Silakan pilih program studi.</div>
+            </div>
+
+            <!-- Minat -->
+            <div class="mb-3">
+              <label class="form-label">Minat</label>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="minat1" required>
+                <label class="form-check-label" for="minat1">Web Development</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="minat2">
+                <label class="form-check-label" for="minat2">Artificial Intelligence</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="minat3">
+                <label class="form-check-label" for="minat3">UI/UX Design</label>
+              </div>
+              <div class="form-text">Minimal pilih 1.</div>
+            </div>
+
+            <!-- Jenis Kelamin -->
+            <div class="mb-3">
+              <label class="form-label">Jenis Kelamin</label><br>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="jk1" name="jk" required>
+                <label class="form-check-label" for="jk1">Laki-laki</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="radio" id="jk2" name="jk">
+                <label class="form-check-label" for="jk2">Perempuan</label>
+              </div>
+            </div>
+
+            <!-- Bio -->
+            <div class="mb-3">
+              <label for="bio" class="form-label">Bio Singkat</label>
+              <textarea class="form-control" id="bio" rows="3" minlength="20" maxlength="200"></textarea>
+              <div class="form-text">20–200 karakter.</div>
+            </div>
+
+            <!-- Persetujuan -->
+            <div class="mb-3">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="sk" required>
+                <label class="form-check-label" for="sk">Saya menyetujui S&K</label>
+                <div class="invalid-feedback">Wajib menyetujui sebelum submit.</div>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-wa w-100">Daftar ✅</button>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    'use strict'
+    var forms = document.querySelectorAll('.needs-validation')
+    Array.prototype.slice.call(forms)
+      .forEach(function (form) {
+        form.addEventListener('submit', function (event) {
+          if (!form.checkValidity()) {
+            event.preventDefault()
+            event.stopPropagation()
+          }
+          form.classList.add('was-validated')
+        }, false)
+      })
+  })()
+</script>
+
+</body>
+</html>
